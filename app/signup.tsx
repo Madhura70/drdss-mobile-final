@@ -1,105 +1,130 @@
-import { View, Text, Image, TextInput, Alert, StyleSheet } from 'react-native'
-import React, { useState } from 'react'
-import MyButton from '@/components/MyButton'
+import { View, Text, TextInput, StyleSheet, TouchableOpacity } from 'react-native';
+import React, { useState } from 'react';
 import { useRouter } from 'expo-router';
-import { Montserrat_100Thin, Montserrat_200ExtraLight, Montserrat_300Light, Montserrat_500Medium, Montserrat_600SemiBold } from "@expo-google-fonts/montserrat";
-import { scale, verticalScale, moderateScale, moderateVerticalScale } from 'react-native-size-matters';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { scale, moderateScale } from 'react-native-size-matters';
+import MyButton from '@/components/MyButton';
+import { Upload } from 'lucide-react-native';
 
-
-const Signup = () => {
-
-  const [name, setName] = useState('');
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-
+const RegistrationHos = () => {
   const router = useRouter();
-  const onVerify = () => {
-    router.navigate("/verify_otp")
+
+  const [hospitalName, setHospitalName] = useState('');
+  const [doctorName, setDoctorName] = useState('');
+  const [mobile, setMobile] = useState('');
+  const [specialities, setSpecialities] = useState(['', '', '']);
+
+  const handleSpecialityChange = (index, value) => {
+    const newSpecialities = [...specialities];
+    newSpecialities[index] = value;
+    setSpecialities(newSpecialities);
   };
-
-  const handleSignup = () => {
-    if (name && email && password) {
-      Alert.alert('Success', 'Signup Successful!');
-      onVerify();
-    } else {
-      Alert.alert('Error', 'Please fill in all fields');
-    }
-  };
-
-
-
 
   return (
     <SafeAreaView style={styles.container}>
       <View style={styles.header}>
-        <Text style={styles.Signup_text}>Let's Sign Up</Text>
-        <Text style={styles.account_text}>Create Account</Text>
+        <Text style={styles.title}>Registration</Text>
       </View>
       <View style={styles.body}>
-        <Text>Name *</Text>
-        <TextInput value={name} onChangeText={setName} style={styles.element_input} />
-        <Text>Email ID *</Text>
-        <TextInput value={email} onChangeText={setEmail} keyboardType='email-address' style={styles.element_input} />
-        <Text>Password *</Text>
-        <TextInput value={password} onChangeText={setPassword} secureTextEntry style={styles.element_input} />
-      </View>
-      <View style={styles.login}>
-        <MyButton title={"Sign Up"} onPress={handleSignup} />
-      </View>
-      <View>
-        <Text style={styles.or_text}>-------------or------------</Text>
+        <TextInput
+          placeholder='Name of Hospital / Clinic*'
+          style={styles.input}
+          value={hospitalName}
+          onChangeText={setHospitalName}
+        />
+        <TextInput
+          placeholder='Name of Doctor*'
+          style={styles.input}
+          value={doctorName}
+          onChangeText={setDoctorName}
+        />
+        <TextInput
+          placeholder='Mobile No*'
+          style={styles.input}
+          value={mobile}
+          onChangeText={setMobile}
+          keyboardType='numeric'
+        />
+
+        {[1, 2, 3].map((item, index) => (
+          <TextInput
+            key={index}
+            placeholder={`Your Speciality ${item}`}
+            style={styles.input}
+            value={specialities[index]}
+            onChangeText={(value) => handleSpecialityChange(index, value)}
+          />
+        ))}
+
+        <Text style={styles.uploadTitle}>Upload Your Qualifications / Certificates*</Text>
+        <View style={styles.uploadContainer}>
+          {[1, 2, 3, 4].map((item) => (
+            <TouchableOpacity key={item} style={styles.uploadBox}>
+              <Upload size={30} color='gray' />
+              <Text style={styles.uploadText}>Click here or drag media here to upload</Text>
+            </TouchableOpacity>
+          ))}
+        </View>
       </View>
       <View style={styles.footer}>
-        <Image source={require("@/assets/images/Google.jpg")} style={styles.footer_image} />
-        <Image source={require("@/assets/images/Facebook.jpg")} style={styles.footer_image} />
+        <MyButton title={'Register'} onPress={() => console.log('Registration Submitted')} />
       </View>
     </SafeAreaView>
-  )
-}
+  );
+};
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "white"
+    backgroundColor: 'white',
+    padding: moderateScale(20),
   },
   header: {
-    alignItems: "center",
-    paddingVertical: moderateScale(25),
-    gap: moderateScale(35),
+    alignItems: 'center',
+    paddingVertical: moderateScale(15),
   },
-  Signup_text: {
-    fontSize: moderateScale(25),
-  },
-  account_text: {
-    fontSize: moderateScale(40),
+  title: {
+    fontSize: moderateScale(22),
+    fontWeight: 'bold',
   },
   body: {
-    padding: moderateScale(20),
-    gap: moderateScale(15)
+    gap: moderateScale(15),
   },
-  element_input: {
-    borderWidth: moderateScale(1),
-    paddingHorizontal: moderateScale(20),
-    paddingVertical: moderateScale(10),
-    borderRadius: moderateScale(10)
+  input: {
+    borderWidth: 1,
+    borderColor: 'gray',
+    padding: moderateScale(10),
+    borderRadius: moderateScale(8),
   },
-  login: {
-    alignItems: "center",
-    paddingVertical: moderateScale(20)
+  uploadTitle: {
+    fontSize: moderateScale(16),
+    fontWeight: 'bold',
+    marginTop: moderateScale(10),
   },
-  or_text: {
-    marginHorizontal: 'auto',
-    paddingVertical: verticalScale(10)
+  uploadContainer: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: moderateScale(10),
+  },
+  uploadBox: {
+    width: '48%',
+    height: scale(100),
+    borderWidth: 1,
+    borderColor: 'gray',
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: moderateScale(8),
+    padding: moderateScale(5),
+  },
+  uploadText: {
+    fontSize: moderateScale(12),
+    textAlign: 'center',
+    color: 'gray',
   },
   footer: {
-    flexDirection: "row",
-    marginHorizontal: "auto",
+    alignItems: 'center',
+    marginTop: moderateScale(20),
   },
-  footer_image: {
-    width: scale(100),
-    height: verticalScale(80)
-  }
-})
+});
 
-export default Signup
+export default RegistrationHos;

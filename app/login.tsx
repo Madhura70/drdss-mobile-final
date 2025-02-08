@@ -14,6 +14,9 @@ const Login = () => {
     router.navigate("/signup")
   };
 
+  const  onDoctor = () => {
+    router.navigate("/Registration");
+  };
   const [email, setEmail] = useState('');
   const [password,setPassword]=useState('');
 
@@ -22,7 +25,7 @@ const Login = () => {
 
   const handleLogin = () => {
     if (email === 'test@example.com' && password === 'password123') {
-      Alert.alert('Success', 'Login Successful!');
+      Alert.alert('Success', 'Login Successful!'); onDoctor();
     } else {
       Alert.alert('Error', 'Invalid Credentials');
     }
