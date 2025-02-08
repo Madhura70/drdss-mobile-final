@@ -13,6 +13,10 @@ const Login = () => {
   const onSignup = () => {
     router.navigate("/signup")
   };
+  const onDoctor = () => {
+    router.navigate("/doctor_home")
+  };
+
 
   const  onDoctor = () => {
     router.navigate("/Registration");
