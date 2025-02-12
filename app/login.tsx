@@ -3,9 +3,6 @@ import React, { useState } from 'react'
 import MyButton from '@/components/MyButton'
 import { useRouter } from 'expo-router'
 import AntDesign from '@expo/vector-icons/AntDesign';
-import { scale, verticalScale, moderateScale, moderateVerticalScale } from 'react-native-size-matters';
-import { SafeAreaView } from "react-native-safe-area-context";
-import {Eye,EyeOff} from 'lucide-react-native';
 import axios from "axios";
 import { showToast } from '@/components/ToastUtils';
 import { Ionicons } from '@expo/vector-icons'; 
@@ -37,17 +34,7 @@ const Login = () => {
   const onSignup = () => {
     router.navigate("/signup")
   };
-  const onDoctor = () => {
-    router.navigate("/doctor_home")
-  };
-
-
-  const  onDoctor = () => {
-    router.navigate("/Registration");
-  };
-  const [email, setEmail] = useState('');
-  const [password,setPassword]=useState('');
-
+  
 
 
   const [loginMessage, setLoginMessage] = useState('');
@@ -67,7 +54,7 @@ const Login = () => {
   
       if (response.status === 200) {
         showToast('success', 'Login Successful!');
-        router.push('/accept');
+        router.push('/_sitemap');
         
       } else {
         Alert.alert("Error", response.data.message || "Login failed");
@@ -76,14 +63,7 @@ const Login = () => {
       console.error("Login error:", error); // Log error in console
       Alert.alert("Error", error.response?.data?.message || error.message);
 
-  const handleLogin = () => {
-    if (email === 'test@example.com' && password === 'password123') {
-      Alert.alert('Success', 'Login Successful!'); onDoctor();
-    } else {
-      Alert.alert('Error', 'Invalid Credentials');
     }
-  };
-
   
   
 
@@ -107,7 +87,6 @@ const Login = () => {
          </TouchableOpacity>
          <Text style={styles.loginIn_text}>Let's Login In</Text>
          </View>
-         <Text style={styles.loginIn_text}>Let's Login In</Text>
          <Text style={styles.welcome_text}>Welcome</Text>
       </View>
       <View style={styles.body}>
@@ -158,9 +137,6 @@ const styles = StyleSheet.create({
     flex: 1,
 
     backgroundColor: "white",
-
-    backgroundColor: "white"
-
   },
   header:{
     alignItems:"center",
@@ -195,12 +171,7 @@ const styles = StyleSheet.create({
     fontSize: moderateScale(25),
     textAlign: "center",
     flex: 1, 
-      },
-
-  loginIn_text:{
-    fontSize:moderateScale(25),
-  },
-
+   },
   welcome_text:{
     fontSize:moderateScale(45),
   },
@@ -229,8 +200,6 @@ const styles = StyleSheet.create({
 
     color:"#18A0FB"
 
-    color:"skyblue"
-
   },
   login:{
     alignItems:"center",
@@ -250,5 +219,5 @@ const styles = StyleSheet.create({
     height:verticalScale(80)
   }
 })
-
+}
 export default Login;
