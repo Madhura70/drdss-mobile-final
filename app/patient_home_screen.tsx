@@ -17,7 +17,7 @@ const HomeScreen: React.FC = () => {
       <Text style={styles.welcomeText}>Welcome User</Text>
 
 
-      <Image source={require('@/assets/images/docimg2.png')} style={styles.image} />
+      <Image source={require('@/assets/images/doctor.png')} style={styles.image} />
 
 
       {/* Responsive Grid Layout for Buttons */}
