@@ -11,6 +11,7 @@ import axios from "axios"
 import { useLocalSearchParams } from 'expo-router';
 import { showToast } from '@/components/ToastUtils';
 import { Ionicons } from '@expo/vector-icons'; 
+import apiClient from '@/constant/apiConfig';
 
 const Signup = () => {
 
@@ -40,7 +41,7 @@ const Signup = () => {
    
     
       try {
-        const response = await axios.post("http://192.168.1.4:8080/core-api/api/v1/user/onboarding/signup", {
+        const response = await apiClient.post("/v1/user/onboarding/signup", {
           fullName,
           email,
           password,

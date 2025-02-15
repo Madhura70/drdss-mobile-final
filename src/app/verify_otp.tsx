@@ -9,6 +9,7 @@ import MyButton from '@/components/MyButton';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import axios from 'axios';
 import { showToast } from '@/components/ToastUtils';
+import apiClient from '@/constant/apiConfig';
 
 
 
@@ -45,7 +46,7 @@ const verify_otp = () => {
     const handleVerifyOtp = async () => {
         if (otp.length === 6) {
             try {
-                const response = await axios.post("http://192.168.1.4:8080/core-api/api/v1/user/onboarding/verification", {
+                const response = await apiClient.post("/v1/user/onboarding/verification", {
                     email,
                     otp,
                 });
@@ -70,7 +71,7 @@ const verify_otp = () => {
 
     const handleResendOtp = async () => {
         try {
-            const response = await axios.post("http://192.168.1.4:8080/api/v1/auth/resend-otp", {
+            const response = await apiClient.post("/v1/auth/resend-otp", {
                 email,
             });
 

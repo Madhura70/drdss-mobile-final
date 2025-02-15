@@ -16,6 +16,9 @@ const RootLayout = () => {
         <Stack.Screen name="verify_otp"/>
         <Stack.Screen name="hos_login"/>
         <Stack.Screen name="accept"/>
+        <Stack.Screen name="doctor_homescreen"/>
+        <Stack.Screen name="hospital_homescreen"/>
+        <Stack.Screen name="patient_homescreen"/>
     </Stack>
     <Toast />
     </>

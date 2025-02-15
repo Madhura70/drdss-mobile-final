@@ -2,17 +2,21 @@ import { View, Text, Image, TextInput, Alert,StyleSheet ,TouchableOpacity} from 
 import React, { useState } from 'react'
 import MyButton from '@/components/MyButton'
 import { useRouter } from 'expo-router'
-import { scale, verticalScale, moderateScale, moderateVerticalScale } from 'react-native-size-matters';
-import { SafeAreaView } from "react-native-safe-area-context";
 import AntDesign from '@expo/vector-icons/AntDesign';
 import axios from "axios";
+import { showToast } from '@/components/ToastUtils';
 import { Ionicons } from '@expo/vector-icons'; 
+import { scale, verticalScale, moderateScale, moderateVerticalScale } from 'react-native-size-matters';
+import { SafeAreaView } from "react-native-safe-area-context";
+import {Eye,EyeOff} from 'lucide-react-native';
+import apiClient from '@/constant/apiConfig';
 
 
 
-const hos_login = () => {
+const Login = () => {
 
   const router = useRouter();
+
   // const onSignup = () => {
   //   router.navigate("/signup")
   // };
@@ -20,16 +24,22 @@ const hos_login = () => {
     router.navigate("/")
   }
   const handleRoleSelection = (role: string) => {
-    // router.push({ pathname: '/signup', params: { role } });
-    router.push(`/signup?role=${role}`);
+    router.push({ pathname: '/signup', params: { role } });
+    // router.push(`/signup?role=${role}`);
   };
 
   const [email, setEmail] = useState('');
   const [password,setPassword]=useState('');
-   const [showPassword, setShowPassword] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
+
+  const onSignup = () => {
+    router.navigate("/signup")
+  };
+  
 
 
   const [loginMessage, setLoginMessage] = useState('');
+
 
   const handleLogin = async() => {
     if (!email || !password) {
@@ -38,28 +48,41 @@ const hos_login = () => {
   }
  
     try {
-      const response = await axios.post("http://192.168.1.4:8080/core-api/api/v1/user/onboarding/login", {
+      const response = await apiClient.post("/v1/user/onboarding/login", {
         email,
         password,
       });
   
       if (response.status === 200) {
-        router.push('/accept');
+        showToast('success', 'Login Successful!');
+        router.push('/patient_homescreen');
+        
       } else {
         Alert.alert("Error", response.data.message || "Login failed");
       }
     } catch (error:any) {
       console.error("Login error:", error); // Log error in console
       Alert.alert("Error", error.response?.data?.message || error.message);
-    }
-  };
 
-  const [selected, setSelected] = useState('Doctor');
- 
+    }
+  
+  
+
+  // const handleLogin = () => {
+  //   if (email === 'test@example.com' && password === 'password123') {
+  //     setLoginMessage('Login Successful!');
+  //   } else {
+  //     setLoginMessage('Invalid Credentials');
+  //   }
+  // };
+
+
+
   return (
     <SafeAreaView style={styles.container}>
       <View style={styles.header}>
-      <View style={styles.backhorizontal}>
+
+        <View style={styles.backhorizontal}>
          <TouchableOpacity onPress={onBack} style={styles.back}>
          <AntDesign name="arrowleft" style={styles.backButton} />
          </TouchableOpacity>
@@ -67,22 +90,11 @@ const hos_login = () => {
          </View>
          <Text style={styles.welcome_text}>Welcome</Text>
       </View>
-      <View style={styles.individual}>
-      <TouchableOpacity
-        style={[styles.button, selected === 'Doctor' && styles.selectedButton]}
-        onPress={() => setSelected('Doctor')}>
-        <Text style={styles.buttonText}>Doctor</Text>
-      </TouchableOpacity>
-      <TouchableOpacity
-        style={[styles.button, selected === 'Hospital' && styles.selectedButton]}
-        onPress={() => setSelected('Hospital')}>
-        <Text style={styles.buttonText}>Hospital</Text>
-      </TouchableOpacity>
-      </View>
       <View style={styles.body}>
       <Text>Email ID *</Text>
         <TextInput value={email} onChangeText={setEmail} keyboardType='email-address' style={styles.element_input} />
         <Text>Password *</Text>
+
         <View style={styles.inputContainer}>
         <TextInput value={password} onChangeText={setPassword} secureTextEntry={!showPassword} style={styles.input} />
         <TouchableOpacity onPress={() => setShowPassword(!showPassword)}>
@@ -93,13 +105,20 @@ const hos_login = () => {
           />
           </TouchableOpacity>
         </View>
+
+        <TextInput value={password} onChangeText={setPassword} secureTextEntry style={styles.element_input} />
+
       </View>
       <View style={styles.body_forget}>
         <Text style={styles.body_forget_text}>Forget Password?</Text>
       </View>
       <View style={styles.login}>
       <MyButton title={"Login"} onPress={handleLogin} />
-      <Text>Don't have an account?{' '}<Text onPress={() => handleRoleSelection(selected)} style={{ color: '#18A0FB' }}>Create Account</Text></Text>
+
+      <Text>Don't have an account?{' '}<Text  onPress={() => handleRoleSelection('Patient')} style={{ color: '#18A0FB' }}>Create Account</Text></Text>
+
+      <Text>Don't have an account?{' '}<Text onPress={onSignup} style={{ color: 'skyblue' }}>Create Account</Text></Text>
+
       </View>
       <View>
         <Text style={styles.or_text}>-------------or------------</Text>
@@ -117,13 +136,15 @@ const hos_login = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "white"
+
+    backgroundColor: "white",
   },
   header:{
     alignItems:"center",
     paddingVertical: moderateScale(25),
     gap:moderateScale(35),
   },
+
   backhorizontal:{
     flexDirection: "row",
     alignItems: "center",
@@ -139,53 +160,33 @@ const styles = StyleSheet.create({
     paddingVertical: moderateScale(2), 
     borderRadius: moderateScale(10) 
   },
+  input: {
+    flex: 1,
+    paddingVertical: 10,
+    paddingHorizontal: 5,
+  },
   back:{
     alignSelf:"flex-start"
-  },
-  backButton:{
-    fontSize:moderateScale(24),
-    color:"black",
-    fontWeight:"bold",
-},
-  button:{backgroundColor:"#ccc" , 
-    marginHorizontal:"auto",
-    paddingVertical:15,
-    borderRadius:10,
-    alignItems:"center",
-    paddingHorizontal:45,
-    fontFamily:'Montserrat_300Light'
-},
-buttonText:{fontSize:16,
-    color:"white",
-    fontWeight:"bold"
-},
-input: {
-  flex: 1,
-  paddingVertical: 10,
-  paddingHorizontal: 5,
-},
-  selectedButton: {
-    backgroundColor: '#18A0FB',
-  },
-  individual:{
-    flexDirection: "row",
-    marginHorizontal:"auto",
-    gap:moderateScale(20),
   },
   loginIn_text:{
     fontSize: moderateScale(25),
     textAlign: "center",
     flex: 1, 
-      },  
+   },
   welcome_text:{
     fontSize:moderateScale(45),
-    textAlign: "center",
-    flex: 1, 
   },
   body:{
     padding:moderateScale(20),
     gap:moderateScale(15)
   },
+
+  backButton:{
+    fontSize:moderateScale(24),
+    color:"black",
+    fontWeight:"bold",
+},
+
   element_input:{
     borderWidth: moderateScale(1),
     paddingHorizontal: moderateScale(20), 
@@ -197,7 +198,9 @@ input: {
     marginRight:moderateScale(22),
   },
   body_forget_text:{
+
     color:"#18A0FB"
+
   },
   login:{
     alignItems:"center",
@@ -217,5 +220,5 @@ input: {
     height:verticalScale(80)
   }
 })
-
-export default hos_login;
+}
+export default Login;
