@@ -90,6 +90,7 @@ const ProfilePage: React.FC = () => {
                 setPincode(profile.pinCode);
 
                 await AsyncStorage.setItem("profileIncomplete", "false");
+                //HELLOOOOOO
 
             } else {
                 await AsyncStorage.setItem("profileIncomplete", "true");
