@@ -1,25 +1,50 @@
-import React, { useState } from 'react';
+import React, { useState,useEffect } from 'react';
 import { View, Text, ScrollView, StyleSheet, TouchableOpacity, Alert } from 'react-native';
 import { Checkbox } from 'react-native-paper';
 import { useRouter } from "expo-router";
+import AsyncStorage from '@react-native-async-storage/async-storage';
+
+
 
 
 const accept=() =>{
   const [isChecked, setIsChecked] = useState(false);
 
+ 
   const router = useRouter();
-  const onVerify = () => {
-    router.navigate("/login")
-  };
 
-  const handleAccept = () => {
-    if (isChecked) {
-      Alert.alert('EULA Accepted', 'Thank you for accepting the EULA.');
-      onVerify()
-    } else {
-      Alert.alert('EULA Not Accepted', 'You must accept the EULA to proceed.');
+  const fetchRole = async () => {
+    try {
+      const role = await AsyncStorage.getItem("selectedRole");  
+      console.log("Role retrieved:", role); // Debugging log
+  
+      if (role) {
+        if (role === "Doctor") {
+          router.replace("/doctor_homescreen");
+        } else if (role === "Hospital") {
+          router.replace("/hospital_homescreen");
+        } else if (role === "Patient") {
+          router.replace("/patient_homescreen");
+        }
+      }
+    } catch (error) {
+      console.error("Error retrieving role:", error);
     }
   };
+  
+  const handleAccept = () => {
+    if (!isChecked) {
+      Alert.alert("Agreement Required", "You must accept the EULA to proceed.");
+      return;
+    }
+  
+    fetchRole(); // only navigate after acceptance
+  };
+  
+
+  
+
+
 
   return (
     <View style={styles.container}>
@@ -38,7 +63,7 @@ const accept=() =>{
         <Text style={styles.checkboxLabel}>I have read and agree to the EULA.</Text>
       </View>
 
-      <TouchableOpacity style={styles.button} onPress={handleAccept}>
+      <TouchableOpacity style={styles.button} onPress={handleAccept} >
         <Text style={styles.buttonText}>Accept</Text>
       </TouchableOpacity>
     </View>
@@ -94,3 +119,4 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
   },
 });    export default accept;
+

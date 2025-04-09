@@ -20,7 +20,7 @@ const Index = () => {
     router.navigate("/hos_login");
   };
   const onIndividual = () => {
-    router.navigate("/login");
+    router.push("/patient_login");
   };
 
   return (

@@ -1,10 +1,54 @@
-import React, { useState } from "react";
-import { View, Text, Image, TouchableOpacity, StyleSheet, Pressable, Animated } from "react-native";
+import React, { useState, useEffect } from "react";
+import { View, Text, Image, TouchableOpacity, StyleSheet, Pressable, Animated, Alert } from "react-native";
 import { AntDesign } from "@expo/vector-icons";
+import { router } from "expo-router";
+import { Modal } from "react-native";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+
+
 
 const DoctorScreen: React.FC = () => {
   const [isAvailable, setIsAvailable] = useState<boolean>(false);
   const toggleTranslate = new Animated.Value(isAvailable ? 22 : 0);
+  const [modalVisible, setModalVisible] = useState(false);
+  const [registerVisible, setRegisterVisible] = useState(false);
+
+
+  const onBack = () => {
+    router.navigate("/profile")
+  }
+
+  const onNext = () => {
+    router.navigate("/doctorselection")
+  }
+
+  const onAppointment = () => {
+    router.navigate("/doctor_appointment")
+  }
+
+  // useEffect(() => {
+  //   const checkProfileStatus = async () => {
+  //     try {
+  //       // await AsyncStorage.flushGetRequests(); // Ensure fresh read
+  //       const isIncomplete = await AsyncStorage.getItem("profileIncomplete");
+  //       console.log("Profile incomplete status:", isIncomplete); // Debugging log
+
+  //       if (isIncomplete === null || isIncomplete === "true") {
+  //         console.log("Showing modal: profile is incomplete");
+  //         setModalVisible(true);
+  //       } else {
+  //         console.log("Hiding modal: profile is complete");
+  //         setModalVisible(false);
+  //       }
+  //     } catch (error) {
+  //       console.error("Error checking profile status:", error);
+  //     }
+  //   };
+
+  //   checkProfileStatus();
+  // },); // Re-run when refresh changes
+
+
 
   const toggleSwitch = () => {
     Animated.timing(toggleTranslate, {
@@ -16,7 +60,30 @@ const DoctorScreen: React.FC = () => {
   };
 
   return (
+
     <View style={styles.container}>
+      <Modal visible={modalVisible} transparent={true} animationType="slide">
+        <View style={styles.popup}>
+          <View style={styles.popupContent}>
+            <Text style={styles.popupTitle}>Welcome</Text>
+            <Text style={styles.popupText}>Complete your Profile to unlock all the services</Text>
+            <TouchableOpacity style={styles.closeButton} onPress={() => router.push('/profile')}>
+              <Text style={styles.closeButtonText}>Continue</Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+      </Modal>
+      <Modal visible={registerVisible} transparent={true} animationType="slide">
+        <View style={styles.popup}>
+          <View style={styles.popupContent}>
+            <Text style={styles.popupTitle}>Welcome</Text>
+            <Text style={styles.popupText}>Complete your Profile to unlock all the services</Text>
+            <TouchableOpacity style={styles.closeButton} onPress={() => router.push('/doctor_registrations')}>
+              <Text style={styles.closeButtonText}>Registration</Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+      </Modal>
       {/* Header */}
       <Text style={styles.headerText}>Welcome User</Text>
 
@@ -27,7 +94,7 @@ const DoctorScreen: React.FC = () => {
 
       {/* Icon Buttons */}
       <View style={styles.buttonContainer}>
-        <TouchableOpacity style={styles.iconButton}>
+        <TouchableOpacity style={styles.iconButton} onPress={onNext}>
           <View style={styles.iconWrapper}>
             <AntDesign name="medicinebox" size={30} color="#5dbcfb" />
           </View>
@@ -63,10 +130,10 @@ const DoctorScreen: React.FC = () => {
         <TouchableOpacity style={styles.footerButton}>
           <AntDesign name="home" size={25} color="black" />
         </TouchableOpacity>
-        <TouchableOpacity style={styles.footerButton}>
+        <TouchableOpacity style={styles.footerButton} onPress={onAppointment}>
           <AntDesign name="calendar" size={25} color="black" />
         </TouchableOpacity>
-        <TouchableOpacity style={styles.footerButton}>
+        <TouchableOpacity style={styles.footerButton} onPress={onBack}>
           <AntDesign name="user" size={25} color="black" />
         </TouchableOpacity>
       </View>
@@ -160,6 +227,39 @@ const styles = StyleSheet.create({
     fontWeight: "400",
     justifyContent: "center",
   },
+  popup: {
+    flex: 1,
+    justifyContent: "center",
+    alignItems: "center",
+    backgroundColor: "rgba(0, 0, 0, 0.5)",
+  },
+  popupContent: {
+    backgroundColor: "#fff",
+    padding: 20,
+    borderRadius: 10,
+    width: "80%",
+    alignItems: "center",
+  },
+  popupTitle: {
+    fontSize: 18,
+    fontWeight: "bold",
+    marginBottom: 10,
+  },
+  popupText: {
+    fontSize: 14,
+    textAlign: "center",
+    marginBottom: 10,
+  },
+  closeButton: {
+    backgroundColor: "#18A0FB",
+    padding: 15,
+    paddingHorizontal: 40,
+    borderRadius: 5,
+    marginTop: 10,
+  },
+  closeButtonText: {
+    color: "#fff",
+  },
   switch: {
     width: 60,
     height: 30,
@@ -198,7 +298,7 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     borderTopWidth: 1,
     borderTopColor: "#ddd",
-    fontWeight:400,
+    fontWeight: 400,
   },
   footerButton: {
     padding: 10,

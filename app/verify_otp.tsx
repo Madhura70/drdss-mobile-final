@@ -71,7 +71,7 @@ const verify_otp = () => {
 
     const handleResendOtp = async () => {
         try {
-            const response = await apiClient.post("/v1/auth/resend-otp", {
+            const response = await apiClient.post("/v1/user/onboarding/resend-otp", {
                 email,
             });
 

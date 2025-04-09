@@ -1,9 +1,10 @@
-import React, { useState } from 'react';
-import {  View,  Text,  Image,  TouchableOpacity,  Pressable,  StyleSheet,  SafeAreaView,  useWindowDimensions,  ScrollView, } from 'react-native';
+import React, { useState,useEffect } from 'react';
+import {  View,  Text,  Image,  TouchableOpacity,  Pressable,  StyleSheet,  SafeAreaView,  useWindowDimensions,  ScrollView, Alert, } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { moderateScale, verticalScale } from 'react-native-size-matters';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { Montserrat_100Thin, Montserrat_200ExtraLight, Montserrat_300Light, Montserrat_500Medium, Montserrat_600SemiBold } from "@expo-google-fonts/montserrat";
+import { router } from 'expo-router';
 
 
 
@@ -11,6 +12,27 @@ const HomeScreen: React.FC = () => {
   const [isAvailable, setIsAvailable] = useState(false);
   const { width, height } = useWindowDimensions();
   const toggleSwitch = () => setIsAvailable((prev) => !prev);
+  const [profileUpdate,setProfileUpdate]=useState(false);
+  const [hospitalRegister,setHospitalRegister]=useState(false);
+
+
+  const onAdd=()=>{
+    router.navigate("/hospital_addrecords")
+  }
+
+
+
+
+  
+    // useEffect(()=>{
+    //   if(!profileUpdate){
+    //   Alert.alert("Welcome!","Complete your Profile to unlock all the services",[{text:"Continue",onPress:()=>router.push("/")}]);
+    // }},[profileUpdate]);
+
+    // useEffect(()=>{
+    //   if(!hospitalRegister){
+    //   Alert.alert("Welcome!","Complete your document registration to unlock all the services",[{text:"Register",onPress:()=>router.push("/_sitemap")}]);
+    // }},[hospitalRegister]);
 
   return (
     <SafeAreaView style={styles.container}>
@@ -34,7 +56,7 @@ const HomeScreen: React.FC = () => {
             <Text style={styles.buttonText}>Doorstep Requests</Text>
           </TouchableOpacity>
 
-          <TouchableOpacity style={styles.button}>
+          <TouchableOpacity style={styles.button} onPress={onAdd} >
             <View style={styles.iconContainer}>
               <MaterialCommunityIcons name="plus" size={moderateScale(40)} color="#18A0FB" />
             </View>

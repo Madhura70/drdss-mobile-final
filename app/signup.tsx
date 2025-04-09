@@ -12,6 +12,7 @@ import { useLocalSearchParams } from 'expo-router';
 import { showToast } from '@/components/ToastUtils';
 import { Ionicons } from '@expo/vector-icons'; 
 import apiClient from '@/constant/apiConfig';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const Signup = () => {
 
@@ -28,7 +29,7 @@ const Signup = () => {
     router.navigate("/accept")
   }
   const onBack =()=>{
-    router.navigate("/login")
+    router.navigate("/")
   }
   
 
@@ -49,14 +50,29 @@ const Signup = () => {
         });
     
         if (response.status === 200) {
+          // Clear previous profile data before storing new one
+          await AsyncStorage.removeItem("profileData");
+
+          // Store new profile data
+          await AsyncStorage.setItem("profileData", JSON.stringify({ fullName, email }));
+
+          // Ensure email is stored under the correct key
+          await AsyncStorage.setItem("userEmail", email);
+          
+          console.log("Stored fullName:", fullName);
+          console.log("Stored email:", email);
           router.push(`/verify_otp?email=${encodeURIComponent(email)}`);
-          showToast('success', 'Signup Successful!');
-        } else {
-          Alert.alert("Error", response.data.message || "Signup failed");
+          showToast('success', 'Enter the OTP!');
+    
+          // Navigate to profile edit with fullName and email
+        }  else {
+          // Alert.alert("Error", response.data.message || "Signup failed");
+          showToast('error', 'Signup Failed!');
         }
-      } catch (error:any) {
-        console.error("Signup error:", error); // Log error in console
-        Alert.alert("Error", error.response?.data?.message || error.message);
+      } catch (error: any) {
+        console.error("Signup error:", error);
+        // Alert.alert("Error", error.response?.data?.message || error.message);
+        showToast('error', 'Signup Error');
       }
     };
   
