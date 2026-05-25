@@ -1,0 +1,1 @@
+sfdx force:lightning:component:create --type lwc --componentname dailyLogForm --outputdir force-app/main/default/lwc
